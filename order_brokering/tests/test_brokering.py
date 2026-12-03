@@ -349,3 +349,7 @@ class TestBrokering(AccountTestInvoicingCommon):
         self.env["res.lang"]._activate_lang("de_DE")
         self.type_goods.with_context(lang="de_DE").name = "Teile"
         self.assertEqual(self.type_goods.menu_id.with_context(lang="de_DE").name, "Teile")
+
+    def test_admin_is_manager_after_install(self):
+        admin = self.env.ref("base.user_admin")
+        self.assertIn(self.env.ref("order_brokering.group_manager"), admin.group_ids)

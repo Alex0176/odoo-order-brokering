@@ -3,7 +3,7 @@
 {
     "name": "Order Brokering",
     "summary": "Broker orders between customers and suppliers: one case links request, quotes, orders, confirmations, invoices and margin",
-    "version": "19.0.1.0.1",
+    "version": "19.0.1.0.2",
     "category": "Sales/Sales",
     "author": "Biricon IT Services GmbH",
     "website": "https://github.com/Alex0176/odoo-order-brokering",
