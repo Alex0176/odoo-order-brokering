@@ -33,7 +33,7 @@
                             <thead>
                                 <tr>
                                     <th>Item</th>
-                                    <th>Type</th>
+                                    <th>Type / model</th>
                                     <th>Manufacturer</th>
                                     <th class="text-end">Quantity</th>
                                 </tr>

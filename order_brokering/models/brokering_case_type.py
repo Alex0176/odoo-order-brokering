@@ -62,9 +62,8 @@ class BrokeringCaseType(models.Model):
         if "name" in vals or "sequence" in vals or "active" in vals:
             for rec in self:
                 if rec.menu_id:
-                    rec.menu_id.sudo().write(
-                        {"name": rec.name, "sequence": rec.sequence, "active": rec.active}
-                    )
+                    rec.menu_id.sudo().write({"sequence": rec.sequence, "active": rec.active})
+                    rec._sync_menu_name()
         if "code" in vals:
             for rec in self:
                 if rec.sequence_id:
@@ -130,6 +129,16 @@ class BrokeringCaseType(models.Model):
                     }
                 )
             )
+            self._sync_menu_name()
+
+    def _sync_menu_name(self):
+        """Menu and action carry the (translated) name of the type in every language."""
+        langs = {code for code, _name in self.env["res.lang"].get_installed()} | {"en_US"}
+        for rec in self.filtered("menu_id"):
+            translations = {lang: rec.with_context(lang=lang).name for lang in langs}
+            rec.menu_id.sudo().update_field_translations("name", translations)
+            if rec.action_id:
+                rec.action_id.sudo().update_field_translations("name", translations)
 
     def action_open_cases(self):
         self.ensure_one()

@@ -12,7 +12,7 @@ a partner supplier actually delivers.
 
 1. Create a case (menu *Brokering*, one menu entry per case type) or start one **manually** from an email
    (*Create case from email*, nothing is created automatically).
-2. Fill the request lines: items (with manufacturer and type from the product) plus free text.
+2. The supplier can be chosen later (needed only when the request is created). Fill the request lines: items (with manufacturer and type from the product) plus free text.
 3. *Create supplier request*: exactly one purchase order (RFQ) per case, nothing is sent.
 4. The supplier answers: enter the prices on the request, then *Create customer quotation*.
    Prices are supplier price + markup, rounded (default 0.10).
@@ -30,7 +30,7 @@ bar can also be clicked.
 
 * **Case types**: name, number prefix (`SRV` gives `SRV-2026-0001`), optional shipment step, fiscal positions for
   purchase and sales, one-request-per-case rule. Every type gets its own menu entry and number sequence.
-* **Markup tiers**: markup by untaxed supplier total, per company; default markup; per case overridable.
+* **Markup tiers**: markup by untaxed supplier total, per company; default markup (15 % until you configure tiers); per case overridable. Sample tiers (25/18/12 %) are installed with demo data only.
 * **Settings**: default supplier, rounding step and method.
 
 ## Shipment step (optional)

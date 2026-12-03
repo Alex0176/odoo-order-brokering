@@ -309,3 +309,43 @@ class TestBrokering(AccountTestInvoicingCommon):
         self.assertEqual(po.fiscal_position_id, fpos_p)
         self._wizard(po).action_confirm()
         self.assertEqual(self.case.sale_order_ids.fiscal_position_id, fpos_s)
+
+    def test_supplier_optional_until_request(self):
+        self.company.brokering_default_workshop_id = False
+        case = self.env["brokering.case"].create(
+            {
+                "type_id": self.type_goods.id,
+                "partner_id": self.customer.id,
+                "line_ids": [(0, 0, {"name": "Free text item", "quantity": 1})],
+            }
+        )
+        self.assertFalse(case.supplier_id)
+        with self.assertRaises(UserError):
+            case.action_create_rfq()
+        case.supplier_id = self.supplier
+        case.action_create_rfq()
+
+    def test_mail_note_renders_html_and_escapes_subject(self):
+        message = self.env["mail.message"].create(
+            {
+                "model": "res.partner",
+                "res_id": self.customer.id,
+                "message_type": "email",
+                "subject": "<b>Weird</b> subject",
+                "body": "<p>Body text</p>",
+                "author_id": self.customer.id,
+            }
+        )
+        self.company.brokering_default_workshop_id = False
+        wiz = self.env["brokering.case.mail.wizard"].create({"message_id": message.id, "type_id": self.type_goods.id})
+        case = self.env["brokering.case"].browse(wiz.action_create_case()["res_id"])
+        body = case.message_ids[0].body
+        self.assertIn("<br>", str(body).replace("<br/>", "<br>"))
+        self.assertNotIn("&lt;br", str(body))
+        self.assertIn("&lt;b&gt;Weird", str(body))
+        self.assertIn("Body text", str(body))
+
+    def test_menu_follows_type_name_translation(self):
+        self.env["res.lang"]._activate_lang("de_DE")
+        self.type_goods.with_context(lang="de_DE").name = "Teile"
+        self.assertEqual(self.type_goods.menu_id.with_context(lang="de_DE").name, "Teile")

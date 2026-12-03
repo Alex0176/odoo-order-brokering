@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 11:35+0000\n"
-"PO-Revision-Date: 2026-12-03 11:35+0000\n"
+"POT-Creation-Date: 2026-12-03 11:45+0000\n"
+"PO-Revision-Date: 2026-12-03 11:45+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -223,6 +223,12 @@ msgstr "Vorgangsart"
 #: model:ir.ui.menu,name:order_brokering.menu_config_types
 msgid "Case types"
 msgstr "Vorgangsarten"
+
+#. module: order_brokering
+#. odoo-python
+#: code:addons/order_brokering/models/brokering_case.py:0
+msgid "Choose the supplier first."
+msgstr "Wählen Sie zuerst den Lieferanten."
 
 #. module: order_brokering
 #: model:ir.model.fields,field_description:order_brokering.field_brokering_case_type__code
@@ -815,8 +821,8 @@ msgstr "Preise und Artikel aus der Lieferantenanfrage %s aktualisiert."
 #. module: order_brokering
 #: model_terms:ir.ui.view,arch_db:order_brokering.view_brokering_sale_wizard_form
 msgid ""
-"Prices are the supplier prices plus the markup, rounded to the configured step.\n"
-"                    Prices you entered by hand on the quotation are not overwritten."
+"Prices are the supplier prices plus the markup, rounded to the configured "
+"step. Prices you entered by hand on the quotation are not overwritten."
 msgstr ""
 
 #. module: order_brokering
@@ -1147,7 +1153,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:order_brokering.field_brokering_case__type_id
 #: model:ir.model.fields,field_description:order_brokering.field_brokering_case_line__model_type
 #: model:ir.model.fields,field_description:order_brokering.field_brokering_case_mail_wizard__type_id
-#: model_terms:ir.ui.view,arch_db:order_brokering.report_delivery_note
 #: model_terms:ir.ui.view,arch_db:order_brokering.view_brokering_case_search
 msgid "Type"
 msgstr "Art"
@@ -1155,6 +1160,7 @@ msgstr "Art"
 #. module: order_brokering
 #: model:ir.model.fields,field_description:order_brokering.field_product_product__brokering_model
 #: model:ir.model.fields,field_description:order_brokering.field_product_template__brokering_model
+#: model_terms:ir.ui.view,arch_db:order_brokering.report_delivery_note
 msgid "Type / model"
 msgstr "Typ / Modell"
 

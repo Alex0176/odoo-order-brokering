@@ -35,7 +35,6 @@ class BrokeringCase(models.Model):
     supplier_id = fields.Many2one(
         "res.partner",
         string="Supplier",
-        required=True,
         tracking=True,
         default=lambda self: self.env.company.brokering_default_workshop_id,
     )
@@ -248,6 +247,8 @@ class BrokeringCase(models.Model):
         self.ensure_one()
         if not self.line_ids.filtered(lambda l: not l.display_type):
             raise UserError(self.env._("Add at least one request line first."))
+        if not self.supplier_id:
+            raise UserError(self.env._("Choose the supplier first."))
         if self.type_id.single_rfq and self._active_purchase_orders():
             raise UserError(
                 self.env._("This case already has a supplier request. Use it for several items and partial deliveries.")

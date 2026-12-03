@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Sample markup tiers (demo data only; real tiers are configured per company). -->
+    <record id="markup_rule_small" model="brokering.markup.rule">
+        <field name="min_amount">0</field>
+        <field name="percent">25</field>
+    </record>
+    <record id="markup_rule_medium" model="brokering.markup.rule">
+        <field name="min_amount">500</field>
+        <field name="percent">18</field>
+    </record>
+    <record id="markup_rule_large" model="brokering.markup.rule">
+        <field name="min_amount">2000</field>
+        <field name="percent">12</field>
+    </record>
+</odoo>

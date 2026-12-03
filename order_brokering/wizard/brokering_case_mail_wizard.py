@@ -1,3 +1,5 @@
+from markupsafe import Markup, escape
+
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 
@@ -50,9 +52,8 @@ class BrokeringCaseMailWizard(models.TransientModel):
             for att in message.attachment_ids:
                 attachments |= att.copy({"res_model": "brokering.case", "res_id": case.id})
         case.message_post(
-            body=self.env._("Case created from email “%s”.", message.subject or "")
-            + "<br/>"
-            + (message.body or ""),
+            body=Markup("%s<br/>%s")
+            % (escape(self.env._("Case created from email “%s”.", message.subject or "")), Markup(message.body or "")),
             attachment_ids=attachments.ids,
             subtype_xmlid="mail.mt_note",
         )
