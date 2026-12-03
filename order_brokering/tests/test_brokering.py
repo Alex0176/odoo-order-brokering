@@ -353,3 +353,22 @@ class TestBrokering(AccountTestInvoicingCommon):
     def test_admin_is_manager_after_install(self):
         admin = self.env.ref("base.user_admin")
         self.assertIn(self.env.ref("order_brokering.group_manager"), admin.group_ids)
+
+    def test_translated_views_stay_valid(self):
+        """A broken translation of a view term must never break the sale, purchase, invoice or delivery form."""
+        from lxml import etree
+
+        self.env["res.lang"]._activate_lang("de_DE")
+        self.env["ir.module.module"]._load_module_terms(["order_brokering"], ["de_DE"], overwrite=True)
+        for lang in ("en_US", "de_DE"):
+            env = self.env(context=dict(self.env.context, lang=lang))
+            for model in ("sale.order", "purchase.order", "account.move", "stock.picking", "product.template",
+                          "brokering.case", "brokering.case.type", "brokering.sale.wizard",
+                          "brokering.case.mail.wizard"):
+                view = env[model].get_view(view_type="form")
+                etree.fromstring(view["arch"])      # raises on a malformed translated arch
+        views = self.env["ir.ui.view"].search([("model", "like", "brokering.%")])
+        for view in views:
+            for lang in ("en_US", "de_DE"):
+                arch = view.with_context(lang=lang).arch_db
+                etree.fromstring(arch)

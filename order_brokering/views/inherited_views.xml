@@ -7,12 +7,8 @@
         <field name="arch" type="xml">
             <xpath expr="//field[@name='partner_id']" position="after">
                 <field name="brokering_case_id" invisible="not brokering_case_id"/>
-                <label for="brokering_revision" invisible="not brokering_revision"/>
-                <div invisible="not brokering_revision">
-                    <field name="brokering_revision" class="oe_inline"/>
-                    <span invisible="not brokering_revision_date"> / </span>
-                    <field name="brokering_revision_date" class="oe_inline" readonly="1"/>
-                </div>
+                <field name="brokering_revision" invisible="not brokering_revision"/>
+                <field name="brokering_revision_date" invisible="not brokering_revision"/>
             </xpath>
             <xpath expr="//div[@name='button_box']" position="inside">
                 <button class="oe_stat_button" icon="fa-exchange" type="object" name="action_open_brokering_case"
