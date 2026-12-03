@@ -39,7 +39,7 @@ class BrokeringCase(models.Model):
         default=lambda self: self.env.company.brokering_default_workshop_id,
     )
     customer_ref = fields.Char(string="Customer reference", tracking=True)
-    state = fields.Selection(STATES, default="draft", tracking=True, required=True, copy=False, index=True)
+    state = fields.Selection(STATES, string="Status", default="draft", tracking=True, required=True, copy=False, index=True)
     has_shipment_step = fields.Boolean(related="type_id.has_shipment_step")
     note = fields.Html(string="Internal note")
     line_ids = fields.One2many("brokering.case.line", "case_id", string="Request", copy=True)

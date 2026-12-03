@@ -10,6 +10,7 @@ msgstr ""
 "PO-Revision-Date: 2026-12-03 13:29+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
+"Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
@@ -44,7 +45,9 @@ msgstr "<strong>Ihre Referenz:</strong>"
 #. odoo-python
 #: code:addons/order_brokering/models/brokering_case_type.py:0
 msgid "A case type with cases cannot be deleted. Archive it instead."
-msgstr "Eine Vorgangsart mit Vorgängen kann nicht gelöscht werden. Archivieren Sie sie stattdessen."
+msgstr ""
+"Eine Vorgangsart mit Vorgängen kann nicht gelöscht werden. Archivieren Sie "
+"sie stattdessen."
 
 #. module: order_brokering
 #: model:ir.model.fields,help:order_brokering.field_sale_order_line__brokering_manual_price
@@ -52,6 +55,8 @@ msgid ""
 "A manually entered price is never overwritten when prices are recalculated "
 "from the supplier quotation."
 msgstr ""
+"Ein von Hand eingegebener Preis wird beim Neuberechnen aus dem "
+"Lieferantenangebot nie überschrieben."
 
 #. module: order_brokering
 #: model:ir.model.fields,field_description:order_brokering.field_brokering_case_type__action_id
@@ -66,7 +71,7 @@ msgstr ""
 #. module: order_brokering
 #: model:ir.model.fields,field_description:order_brokering.field_brokering_case_type__active
 msgid "Active"
-msgstr ""
+msgstr "Aktiv"
 
 #. module: order_brokering
 #: model:ir.model.fields,field_description:order_brokering.field_brokering_case__activity_ids
@@ -115,6 +120,8 @@ msgid ""
 "Allow only one supplier request (purchase order) per case. Several items and"
 " partial deliveries stay possible."
 msgstr ""
+"Nur eine Anfrage (Bestellung) an den Lieferanten je Vorgang erlauben. "
+"Mehrere Artikel und Teillieferungen bleiben möglich."
 
 #. module: order_brokering
 #: model:ir.model.fields,help:order_brokering.field_brokering_case_mail_wizard__message_id
@@ -122,18 +129,24 @@ msgid ""
 "An incoming email. Nothing is created automatically; you start the case here"
 " on purpose."
 msgstr ""
+"Eine eingegangene E-Mail. Es wird nichts automatisch angelegt; Sie starten "
+"den Vorgang hier bewusst."
 
 #. module: order_brokering
 #: model:ir.model.fields,help:order_brokering.field_brokering_case_type__sale_fiscal_position_id
 msgid ""
 "Applied to the customer quotation. Empty: Odoo decides from the customer."
 msgstr ""
+"Wird auf das Kundenangebot angewendet. Leer: Odoo entscheidet anhand des "
+"Kunden."
 
 #. module: order_brokering
 #: model:ir.model.fields,help:order_brokering.field_brokering_case_type__purchase_fiscal_position_id
 msgid ""
 "Applied to the supplier request. Empty: Odoo decides from the supplier."
 msgstr ""
+"Wird auf die Anfrage an den Lieferanten angewendet. Leer: Odoo entscheidet "
+"anhand des Lieferanten."
 
 #. module: order_brokering
 #: model_terms:ir.ui.view,arch_db:order_brokering.view_brokering_sale_wizard_form
@@ -190,12 +203,14 @@ msgstr "Vorgang"
 #. odoo-python
 #: code:addons/order_brokering/models/purchase_order.py:0
 msgid "Case %s already has a supplier request. Only one is allowed per case."
-msgstr "Vorgang %s hat bereits eine Anfrage an den Lieferanten. Je Vorgang ist nur eine erlaubt."
+msgstr ""
+"Vorgang %s hat bereits eine Anfrage an den Lieferanten. Je Vorgang ist nur "
+"eine erlaubt."
 
 #. module: order_brokering
 #: model:ir.model.fields,field_description:order_brokering.field_brokering_case_type__case_count
 msgid "Case Count"
-msgstr ""
+msgstr "Anzahl Vorgänge"
 
 #. module: order_brokering
 #. odoo-python
@@ -308,7 +323,7 @@ msgstr "Erstellen Sie zuerst die Anfrage an den Lieferanten."
 #: model:ir.model.fields,field_description:order_brokering.field_brokering_markup_rule__create_uid
 #: model:ir.model.fields,field_description:order_brokering.field_brokering_sale_wizard__create_uid
 msgid "Created by"
-msgstr ""
+msgstr "Erstellt von"
 
 #. module: order_brokering
 #: model:ir.model.fields,field_description:order_brokering.field_brokering_case__create_date
@@ -318,13 +333,13 @@ msgstr ""
 #: model:ir.model.fields,field_description:order_brokering.field_brokering_markup_rule__create_date
 #: model:ir.model.fields,field_description:order_brokering.field_brokering_sale_wizard__create_date
 msgid "Created on"
-msgstr ""
+msgstr "Erstellt am"
 
 #. module: order_brokering
 #: model:ir.model.fields,field_description:order_brokering.field_brokering_case__currency_id
 #: model:ir.model.fields,field_description:order_brokering.field_brokering_markup_rule__currency_id
 msgid "Currency"
-msgstr ""
+msgstr "Währung"
 
 #. module: order_brokering
 #: model:ir.model.fields,field_description:order_brokering.field_brokering_case__partner_id
@@ -369,7 +384,9 @@ msgstr "Kundenreferenz"
 #. module: order_brokering
 #: model:ir.model.fields,help:order_brokering.field_res_company__brokering_rounding
 msgid "Customer unit prices are rounded to this step (for example 0.10)."
-msgstr "Einzelpreise für den Kunden werden auf diese Stufe gerundet (zum Beispiel 0,10)."
+msgstr ""
+"Einzelpreise für den Kunden werden auf diese Stufe gerundet (zum Beispiel "
+"0,10)."
 
 #. module: order_brokering
 #: model:ir.model.fields,field_description:order_brokering.field_res_company__brokering_default_markup
@@ -440,7 +457,7 @@ msgstr "Direkt an den Lieferanten"
 #: model:ir.model.fields,field_description:order_brokering.field_sale_order_line__display_name
 #: model:ir.model.fields,field_description:order_brokering.field_stock_picking__display_name
 msgid "Display Name"
-msgstr ""
+msgstr "Anzeigename"
 
 #. module: order_brokering
 #: model:ir.model.fields,field_description:order_brokering.field_brokering_case_line__display_type
@@ -517,12 +534,12 @@ msgstr ""
 #: model:ir.model.fields,field_description:order_brokering.field_sale_order_line__id
 #: model:ir.model.fields,field_description:order_brokering.field_stock_picking__id
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: order_brokering
 #: model:ir.model.fields,field_description:order_brokering.field_brokering_case__activity_exception_icon
 msgid "Icon"
-msgstr ""
+msgstr "Symbol"
 
 #. module: order_brokering
 #: model:ir.model.fields,help:order_brokering.field_brokering_case__activity_exception_icon
@@ -548,7 +565,7 @@ msgstr "Interne Notiz"
 #. module: order_brokering
 #: model:ir.model.fields,field_description:order_brokering.field_brokering_case__invoice_count
 msgid "Invoice Count"
-msgstr ""
+msgstr "Anzahl Rechnungen"
 
 #. module: order_brokering
 #: model:ir.model.fields.selection,name:order_brokering.selection__brokering_case__state__invoiced
@@ -583,7 +600,7 @@ msgstr "Artikel"
 #. module: order_brokering
 #: model:ir.model,name:order_brokering.model_account_move
 msgid "Journal Entry"
-msgstr ""
+msgstr "Buchungssatz"
 
 #. module: order_brokering
 #: model:ir.model.fields,field_description:order_brokering.field_brokering_case__write_uid
@@ -593,7 +610,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:order_brokering.field_brokering_markup_rule__write_uid
 #: model:ir.model.fields,field_description:order_brokering.field_brokering_sale_wizard__write_uid
 msgid "Last Updated by"
-msgstr ""
+msgstr "Zuletzt aktualisiert von"
 
 #. module: order_brokering
 #: model:ir.model.fields,field_description:order_brokering.field_brokering_case__write_date
@@ -603,7 +620,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:order_brokering.field_brokering_markup_rule__write_date
 #: model:ir.model.fields,field_description:order_brokering.field_brokering_sale_wizard__write_date
 msgid "Last Updated on"
-msgstr ""
+msgstr "Zuletzt aktualisiert am"
 
 #. module: order_brokering
 #: model:ir.model.fields,field_description:order_brokering.field_brokering_case__markup_manual_percent
@@ -664,7 +681,7 @@ msgstr "Aufschlagsstufen"
 #. module: order_brokering
 #: model:ir.model.fields,field_description:order_brokering.field_brokering_case_type__menu_id
 msgid "Menu"
-msgstr ""
+msgstr "Menü"
 
 #. module: order_brokering
 #: model:ir.model.fields,field_description:order_brokering.field_brokering_case__message_has_error
@@ -790,7 +807,7 @@ msgstr "Bestellt"
 #. module: order_brokering
 #: model:ir.model.fields,field_description:order_brokering.field_brokering_case__picking_count
 msgid "Picking Count"
-msgstr ""
+msgstr "Anzahl Lieferungen"
 
 #. module: order_brokering
 #: model:ir.model.fields,help:order_brokering.field_brokering_case_type__code
@@ -819,6 +836,9 @@ msgid ""
 "Prices are the supplier prices plus the markup, rounded to the configured "
 "step. Prices you entered by hand on the quotation are not overwritten."
 msgstr ""
+"Die Preise sind die Lieferantenpreise plus Aufschlag, gerundet auf die "
+"eingestellte Stufe. Von Hand eingegebene Preise am Angebot werden nicht "
+"überschrieben."
 
 #. module: order_brokering
 #: model_terms:ir.ui.view,arch_db:order_brokering.view_brokering_case_form
@@ -828,7 +848,7 @@ msgstr "Lieferschein drucken"
 #. module: order_brokering
 #: model:ir.model,name:order_brokering.model_product_template
 msgid "Product"
-msgstr ""
+msgstr "Produkt"
 
 #. module: order_brokering
 #: model_terms:ir.ui.view,arch_db:order_brokering.view_brokering_case_form
@@ -838,13 +858,13 @@ msgstr "Einkauf"
 #. module: order_brokering
 #: model:ir.model.fields,field_description:order_brokering.field_brokering_case__purchase_count
 msgid "Purchase Count"
-msgstr ""
+msgstr "Anzahl Bestellungen"
 
 #. module: order_brokering
 #: model:ir.model,name:order_brokering.model_purchase_order
 #: model:ir.model.fields,field_description:order_brokering.field_brokering_sale_wizard__purchase_order_id
 msgid "Purchase Order"
-msgstr ""
+msgstr "Bestellung"
 
 #. module: order_brokering
 #: model:ir.model.fields,field_description:order_brokering.field_brokering_case_type__purchase_fiscal_position_id
@@ -902,6 +922,8 @@ msgid ""
 "Revision %(rev)s of the quotation. The previous version is archived as "
 "%(file)s.%(note)s"
 msgstr ""
+"Revision %(rev)s des Angebots. Die vorherige Fassung ist als %(file)s "
+"archiviert.%(note)s"
 
 #. module: order_brokering
 #: model:ir.model.fields.selection,name:order_brokering.selection__brokering_sale_wizard__mode__revise
@@ -931,7 +953,7 @@ msgstr ""
 #. module: order_brokering
 #: model:ir.model.fields,field_description:order_brokering.field_brokering_case__sale_count
 msgid "Sale Count"
-msgstr ""
+msgstr "Anzahl Aufträge"
 
 #. module: order_brokering
 #: model:ir.model.fields,field_description:order_brokering.field_brokering_case__sale_total
@@ -943,12 +965,12 @@ msgstr "Verkauf"
 #. module: order_brokering
 #: model:ir.model,name:order_brokering.model_sale_order
 msgid "Sales Order"
-msgstr ""
+msgstr "Kundenauftrag"
 
 #. module: order_brokering
 #: model:ir.model,name:order_brokering.model_sale_order_line
 msgid "Sales Order Line"
-msgstr ""
+msgstr "Kundenauftragszeile"
 
 #. module: order_brokering
 #: model:ir.model.fields,field_description:order_brokering.field_brokering_case_type__sale_fiscal_position_id
@@ -971,7 +993,7 @@ msgstr "Abschnitt"
 #: model:ir.model.fields,field_description:order_brokering.field_brokering_case_line__sequence
 #: model:ir.model.fields,field_description:order_brokering.field_brokering_case_type__sequence
 msgid "Sequence"
-msgstr ""
+msgstr "Reihenfolge"
 
 #. module: order_brokering
 #: model:brokering.case.type,name:order_brokering.case_type_service
@@ -1013,7 +1035,7 @@ msgstr "Wird im Chatter neben der archivierten Fassung angezeigt."
 #. module: order_brokering
 #: model:ir.model.fields,field_description:order_brokering.field_brokering_case__state
 msgid "State"
-msgstr ""
+msgstr "Status"
 
 #. module: order_brokering
 #: model_terms:ir.ui.view,arch_db:order_brokering.view_brokering_case_search
@@ -1063,7 +1085,8 @@ msgstr "Lieferantenzeile"
 #. module: order_brokering
 #: model:ir.model.fields,help:order_brokering.field_res_company__brokering_default_workshop_id
 msgid "Supplier proposed on new cases. Can be changed on every case."
-msgstr "Wird bei neuen Vorgängen vorgeschlagen. Kann je Vorgang geändert werden."
+msgstr ""
+"Wird bei neuen Vorgängen vorgeschlagen. Kann je Vorgang geändert werden."
 
 #. module: order_brokering
 #: model:ir.model.fields.selection,name:order_brokering.selection__brokering_case__state__quoted_supplier
@@ -1099,6 +1122,8 @@ msgid ""
 "The confirmed order %s cannot be revised. Cancel it or create a new "
 "quotation."
 msgstr ""
+"Der bestätigte Auftrag %s kann nicht revidiert werden. Stornieren Sie ihn "
+"oder erstellen Sie ein neues Angebot."
 
 #. module: order_brokering
 #: model:ir.model.fields,help:order_brokering.field_brokering_case__has_shipment_step
@@ -1107,6 +1132,9 @@ msgid ""
 "The customer first reports the items and receives a delivery note without "
 "prices (a copy goes to the supplier). Adds the shipment status to the case."
 msgstr ""
+"Der Kunde meldet zuerst die Artikel und erhält einen Lieferschein ohne "
+"Preise (eine Kopie geht an den Lieferanten). Fügt dem Vorgang den Status "
+"Einsendung hinzu."
 
 #. module: order_brokering
 #. odoo-python
@@ -1123,7 +1151,8 @@ msgstr "Die Bestellung gehört zu keinem Vorgang."
 #. module: order_brokering
 #: model:ir.model.fields,help:order_brokering.field_brokering_markup_rule__min_amount
 msgid "The tier applies when the untaxed supplier total reaches this amount."
-msgstr "Die Stufe gilt, wenn die Netto-Lieferantensumme diesen Betrag erreicht."
+msgstr ""
+"Die Stufe gilt, wenn die Netto-Lieferantensumme diesen Betrag erreicht."
 
 #. module: order_brokering
 #. odoo-python
@@ -1132,6 +1161,8 @@ msgid ""
 "This case already has a supplier request. Use it for several items and "
 "partial deliveries."
 msgstr ""
+"Dieser Vorgang hat bereits eine Anfrage an den Lieferanten. Nutzen Sie sie "
+"für mehrere Artikel und Teillieferungen."
 
 #. module: order_brokering
 #. odoo-python
@@ -1182,7 +1213,8 @@ msgstr "Preise und Artikel des Angebots aktualisieren"
 #. module: order_brokering
 #: model:ir.model.fields,help:order_brokering.field_res_company__brokering_default_markup
 msgid "Used when no markup tier matches the supplier total."
-msgstr "Wird verwendet, wenn keine Aufschlagsstufe zur Lieferantensumme passt."
+msgstr ""
+"Wird verwendet, wenn keine Aufschlagsstufe zur Lieferantensumme passt."
 
 #. module: order_brokering
 #: model:ir.model.fields.selection,name:order_brokering.selection__brokering_case__shipping_mode__via_us
