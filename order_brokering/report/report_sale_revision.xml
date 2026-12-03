@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_saleorder_document_revision" inherit_id="sale.report_saleorder_document">
+        <xpath expr="//div[@id='informations']" position="inside">
+            <div t-if="doc.brokering_revision" class="col" name="informations_revision">
+                <strong>Revision</strong>
+                <div>
+                    <span t-field="doc.brokering_revision"/>
+                    <span t-if="doc.brokering_revision_date"> / <span t-field="doc.brokering_revision_date" t-options='{"widget": "date"}'/></span>
+                </div>
+            </div>
+        </xpath>
+    </template>
+</odoo>

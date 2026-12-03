@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_brokering_sale_wizard_form" model="ir.ui.view">
+        <field name="name">brokering.sale.wizard.form</field>
+        <field name="model">brokering.sale.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="purchase_order_id"/>
+                    <field name="case_id"/>
+                    <field name="sale_order_id" invisible="mode == 'new'"/>
+                    <field name="mode" widget="radio"/>
+                    <field name="markup_percent"/>
+                    <field name="note" invisible="mode != 'revise'"/>
+                </group>
+                <div class="text-muted">
+                    Prices are the supplier prices plus the markup, rounded to the configured step. Prices you entered by hand on the quotation are not overwritten.
+                </div>
+                <footer>
+                    <button name="action_confirm" string="Apply" type="object" class="btn-primary" data-hotkey="q"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_brokering_sale_wizard" model="ir.actions.act_window">
+        <field name="name">Customer quotation</field>
+        <field name="res_model">brokering.sale.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

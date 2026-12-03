@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_brokering_case_list" model="ir.ui.view">
+        <field name="name">brokering.case.list</field>
+        <field name="model">brokering.case</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'cancelled'">
+                <field name="name"/>
+                <field name="type_id" optional="hide"/>
+                <field name="partner_id"/>
+                <field name="supplier_id"/>
+                <field name="customer_ref"/>
+                <field name="state" widget="badge"/>
+                <field name="cost_total" sum="Cost" optional="show"/>
+                <field name="sale_total" sum="Sales" optional="show"/>
+                <field name="margin" sum="Margin" optional="show"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_brokering_case_form" model="ir.ui.view">
+        <field name="name">brokering.case.form</field>
+        <field name="model">brokering.case</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_create_rfq" string="Create supplier request" type="object" class="btn-primary"
+                            invisible="state in ('cancelled', 'invoiced') or purchase_count"/>
+                    <button name="action_create_sale_from_purchase" string="Create customer quotation" type="object"
+                            class="btn-primary" invisible="not purchase_count or state in ('cancelled', 'invoiced')"/>
+                    <button name="action_print_delivery_note" string="Print delivery note" type="object"
+                            invisible="not has_shipment_step"/>
+                    <button name="action_supplier_quotation_received" string="Supplier quotation received" type="object"
+                            invisible="state != 'requested'"/>
+                    <button name="action_supplier_confirmed" string="Supplier confirmation received" type="object"
+                            invisible="state != 'ordered'"/>
+                    <button name="action_customer_confirmed" string="Customer confirmation sent" type="object"
+                            invisible="state != 'confirmed_supplier'"/>
+                    <button name="action_set_cancelled" string="Cancel" type="object"
+                            invisible="state in ('cancelled', 'invoiced')"/>
+                    <button name="action_reopen" string="Reopen" type="object" invisible="state != 'cancelled'"/>
+                    <field name="state" widget="statusbar" clickable="1"
+                           statusbar_visible="draft,shipment,requested,quoted_supplier,quoted_customer,ordered,confirmed_supplier,confirmed_customer,invoiced"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" icon="fa-shopping-basket" type="object" name="action_view_purchase"
+                                invisible="not purchase_count">
+                            <field name="purchase_count" widget="statinfo" string="Purchase"/>
+                        </button>
+                        <button class="oe_stat_button" icon="fa-dollar" type="object" name="action_view_sale"
+                                invisible="not sale_count">
+                            <field name="sale_count" widget="statinfo" string="Sales"/>
+                        </button>
+                        <button class="oe_stat_button" icon="fa-truck" type="object" name="action_view_pickings"
+                                invisible="not picking_count">
+                            <field name="picking_count" widget="statinfo" string="Deliveries"/>
+                        </button>
+                        <button class="oe_stat_button" icon="fa-pencil-square-o" type="object" name="action_view_invoices"
+                                invisible="not invoice_count">
+                            <field name="invoice_count" widget="statinfo" string="Invoices"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="type_id" options="{'no_create': True}"/>
+                            <field name="partner_id"/>
+                            <field name="supplier_id"/>
+                            <field name="customer_ref"/>
+                        </group>
+                        <group>
+                            <field name="shipping_mode" invisible="not has_shipment_step"/>
+                            <field name="ship_to_partner_id" invisible="not has_shipment_step"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="currency_id" invisible="True"/>
+                            <field name="has_shipment_step" invisible="True"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Request" name="request">
+                            <field name="line_ids">
+                                <list editable="bottom">
+                                    <control>
+                                        <create name="add_line" string="Add item"/>
+                                        <create name="add_section" string="Add a section" context="{'default_display_type': 'line_section'}"/>
+                                        <create name="add_note" string="Add a note" context="{'default_display_type': 'line_note'}"/>
+                                    </control>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="display_type" column_invisible="True"/>
+                                    <field name="product_id" invisible="display_type"/>
+                                    <field name="manufacturer" optional="show"/>
+                                    <field name="model_type" optional="show"/>
+                                    <field name="name" widget="section_and_note_text"/>
+                                    <field name="quantity" invisible="display_type"/>
+                                    <field name="uom_id" invisible="display_type" optional="hide"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Margin" name="margin">
+                            <group>
+                                <group string="Result">
+                                    <field name="cost_total"/>
+                                    <field name="sale_total"/>
+                                    <field name="margin"/>
+                                    <field name="margin_percent"/>
+                                </group>
+                                <group string="Invoiced (posted)">
+                                    <field name="invoiced_in"/>
+                                    <field name="invoiced_out"/>
+                                </group>
+                                <group string="Markup">
+                                    <field name="markup_manual"/>
+                                    <field name="markup_manual_percent" invisible="not markup_manual"/>
+                                    <field name="markup_percent"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Note" name="note">
+                            <field name="note"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_brokering_case_search" model="ir.ui.view">
+        <field name="name">brokering.case.search</field>
+        <field name="model">brokering.case</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="supplier_id"/>
+                <field name="customer_ref"/>
+                <filter string="Open" name="open" domain="[('state', 'not in', ('invoiced', 'cancelled'))]"/>
+                <filter string="Invoiced" name="invoiced" domain="[('state', '=', 'invoiced')]"/>
+                <group>
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Customer" name="group_partner" context="{'group_by': 'partner_id'}"/>
+                    <filter string="Supplier" name="group_supplier" context="{'group_by': 'supplier_id'}"/>
+                    <filter string="Type" name="group_type" context="{'group_by': 'type_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+</odoo>

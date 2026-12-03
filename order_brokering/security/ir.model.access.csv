@@ -1,0 +1,10 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_case_user,brokering.case user,model_brokering_case,group_user,1,1,1,0
+access_case_manager,brokering.case manager,model_brokering_case,group_manager,1,1,1,1
+access_line_user,brokering.case.line user,model_brokering_case_line,group_user,1,1,1,1
+access_type_user,brokering.case.type user,model_brokering_case_type,group_user,1,0,0,0
+access_type_manager,brokering.case.type manager,model_brokering_case_type,group_manager,1,1,1,1
+access_rule_user,brokering.markup.rule user,model_brokering_markup_rule,group_user,1,0,0,0
+access_rule_manager,brokering.markup.rule manager,model_brokering_markup_rule,group_manager,1,1,1,1
+access_sale_wizard,brokering.sale.wizard,model_brokering_sale_wizard,group_user,1,1,1,1
+access_mail_wizard,brokering.case.mail.wizard,model_brokering_case_mail_wizard,group_user,1,1,1,1

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_root" name="Brokering" sequence="45" web_icon="order_brokering,static/description/icon.png"
+              groups="order_brokering.group_user"/>
+    <menuitem id="menu_config" name="Configuration" parent="menu_root" sequence="90"
+              groups="order_brokering.group_manager"/>
+    <menuitem id="menu_config_settings" name="Settings" parent="menu_config" sequence="10"
+              action="action_brokering_settings"/>
+    <menuitem id="menu_config_types" name="Case types" parent="menu_config" sequence="20"
+              action="action_brokering_case_type"/>
+    <menuitem id="menu_config_markup" name="Markup tiers" parent="menu_config" sequence="30"
+              action="action_brokering_markup_rule"/>
+    <menuitem id="menu_from_mail" name="Create case from email" parent="menu_root" sequence="80"
+              action="action_brokering_case_mail_wizard" groups="order_brokering.group_user"/>
+</odoo>
