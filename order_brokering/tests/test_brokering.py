@@ -63,6 +63,18 @@ class TestBrokering(AccountTestInvoicingCommon):
         return wiz
 
     # ------------------------------------------------------------------ numbering / types
+    def test_rfq_with_notes_and_sections(self):
+        case = self._new_case()
+        case.write({"line_ids": [
+            (0, 0, {"display_type": "line_section", "name": "Meters", "sequence": 1}),
+            (0, 0, {"display_type": "line_note", "name": "Maker X, serial 123"}),
+        ]})
+        po = self.env["purchase.order"].browse(case.action_create_rfq()["res_id"])
+        self.assertEqual(
+            po.order_line.mapped("display_type"), ["line_section", False, False, "line_note"])
+        notes = po.order_line.filtered("display_type")
+        self.assertEqual(notes.mapped("product_qty"), [0.0, 0.0])
+
     def test_number_and_menu_per_type(self):
         year = fields.Date.today().year
         self.assertRegex(self.case.name, r"^GDS-%s-\d{4}$" % year)

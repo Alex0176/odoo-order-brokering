@@ -214,12 +214,16 @@ class BrokeringCase(models.Model):
     def _prepare_rfq_values(self):
         self.ensure_one()
         lines = []
-        for line in self.line_ids:
+        # explicit sequence: the order of the request, whatever order the database inserts in
+        for sequence, line in enumerate(self.line_ids.sorted(lambda l: (l.sequence, l.id)), start=1):
             if line.display_type:
-                lines.append((0, 0, {"display_type": line.display_type, "name": line.name or "-"}))
+                # product_qty is required in the database also for sections and notes
+                lines.append((0, 0, {"display_type": line.display_type, "name": line.name or "-",
+                                     "product_qty": 0.0, "sequence": sequence}))
                 continue
             vals = {
                 "name": line.name or (line.product_id.display_name if line.product_id else "-"),
+                "sequence": sequence,
                 "product_qty": line.quantity,
                 "price_unit": 0.0,
             }
